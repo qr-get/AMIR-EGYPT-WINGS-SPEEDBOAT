@@ -6,6 +6,10 @@
   <meta name="theme-color" content="#101e35">
   <meta name="description" content="Amir Egypt Wings Speedboat — Red Sea adventures in Hurghada.">
   <title>Amir Egypt Wings | Speedboat</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
   <style>
     :root {
       --navy: #101e35;
@@ -14,18 +18,16 @@
       --white: #f7f8fb;
     }
     * { box-sizing: border-box; }
+    body { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
     html { scroll-behavior: smooth; }
     body {
       margin: 0;
       padding: 18px 12px;
       min-height: 100vh;
-      background:
-        radial-gradient(circle at 12% 18%, rgba(229, 199, 126, .22), transparent 24%),
-        radial-gradient(circle at 88% 78%, rgba(34, 190, 190, .24), transparent 28%),
-        linear-gradient(135deg, #073b52 0%, #087b8b 48%, #071d38 100%);
+      background: #07152d;
       background-attachment: fixed;
       color: var(--white);
-      font-family: Arial, Helvetica, sans-serif;
+      font-family: "Montserrat", Arial, Helvetica, sans-serif;
     }
     .page {
       width: min(100%, 520px);
@@ -88,48 +90,126 @@
       gap: 17px;
     }
     .link-card {
-      min-height: 98px;
+      position: relative;
+      min-height: 88px;
       display: grid;
-      grid-template-columns: 22px 1fr 28px;
+      grid-template-columns: minmax(0, 1fr) 2px 48px;
       align-items: center;
-      gap: 10px;
-      padding: 17px 18px;
-      border-radius: 18px;
-      background: var(--card);
+      column-gap: 14px;
+      padding: 13px 15px 13px 20px;
+      border: 3px double #d8bd75;
+      border-radius: 25px;
+      background: linear-gradient(110deg, #071a38 0%, #102747 52%, #071a38 100%);
       color: var(--white);
       text-decoration: none;
-      transition: transform .18s ease, background .18s ease;
+      transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
       text-align: center;
+      box-shadow: inset 0 0 12px rgba(229, 199, 126, .07), 0 3px 12px rgba(0, 0, 0, .28);
+    }
+    .link-card::after {
+      content: "";
+      grid-column: 2;
+      grid-row: 1;
+      width: 2px;
+      height: 48px;
+      background: linear-gradient(180deg, transparent, var(--gold) 15%, var(--gold) 85%, transparent);
+      opacity: .95;
     }
     .link-card:hover {
       transform: translateY(-2px);
-      background: #304760;
+      border-color: #f6df9e;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, .28), 0 0 12px rgba(229, 199, 126, .16);
     }
-    .chevron {
-      color: var(--gold);
-      font-size: 30px;
-      line-height: 1;
-      justify-self: start;
-    }
+    .chevron { display: none; }
+    .link-copy { grid-column: 1; grid-row: 1; min-width: 0; }
     .link-copy strong {
       display: block;
       color: var(--gold);
-      font-size: clamp(17px, 4.5vw, 24px);
+      font-size: clamp(16px, 4.2vw, 21px);
       line-height: 1.2;
       font-weight: 800;
     }
     .link-copy span {
       display: block;
-      margin-top: 5px;
-      font-size: 16px;
+      margin-top: 4px;
+      font-size: clamp(13px, 3.5vw, 15px);
       line-height: 1.25;
     }
     .symbol {
-      color: var(--gold);
-      font-size: 28px;
+      grid-column: 3;
+      grid-row: 1;
+      justify-self: center;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex: 0 0 56px;
+      width: 56px;
+      height: 56px;
+      box-sizing: border-box;
+      border: 2px solid rgba(224, 199, 128, .8);
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 25%, #203d65 0%, #071a35 72%);
+      box-shadow: 0 0 10px rgba(224,199,128,.28), inset 0 0 8px rgba(255,255,255,.12);
+      overflow: hidden;
       line-height: 1;
-      justify-self: end;
     }
+    .symbol i {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 42px;
+      height: 42px;
+      font-size: 29px;
+      line-height: 1;
+      border-radius: 50%;
+      box-sizing: border-box;
+    }
+    .symbol img {
+      width: 44px;
+      height: 44px;
+      object-fit: cover;
+      display: block;
+      border-radius: 50%;
+    }
+    .brand-google {
+      color: #4285F4;
+      background: conic-gradient(from 45deg, #4285f4, #34a853, #fbbc05, #ea4335, #4285f4);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 0 5px rgba(66,133,244,.8));
+      font-size: 36px !important;
+    }
+    .brand-whatsapp { color: #fff; background: #18b95b; box-shadow: 0 0 13px rgba(37,211,102,.75); }
+    .brand-phone { color: #39e3c3; border: 2px solid #39e3c3; background: #073c42; box-shadow: 0 0 14px rgba(57,227,195,.8), inset 0 0 8px rgba(57,227,195,.25); }
+    .brand-facebook { color: #fff; background: #1877F2; font-size: 31px !important; box-shadow: 0 0 13px rgba(24,119,242,.8); }
+    .brand-tiktok { color: #fff; background: #07101e; font-size: 29px !important; filter: drop-shadow(-2px 0 #25F4EE) drop-shadow(2px 0 #FE2C55); }
+    .brand-maps-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 46px;
+      height: 46px;
+      flex: 0 0 46px;
+      border-radius: 50%;
+      border: 2px solid #37d7c1;
+      background: radial-gradient(circle, #123b49 0%, #071a35 72%);
+      box-shadow: 0 0 7px #28d9ca, 0 0 15px rgba(40,217,202,.65), inset 0 0 8px rgba(40,217,202,.25);
+    }
+    .brand-maps-logo { width: 31px; height: 38px; display: block; filter: drop-shadow(0 0 3px rgba(63,211,221,.45)); }
+
+    .maps-symbol { border: 0 !important; background: transparent !important; box-shadow: none !important; overflow: visible !important; }
+    .maps-symbol img { width: 56px !important; height: 56px !important; object-fit: contain !important; border-radius: 50% !important; display: block !important; }
+    .brand-wechat { color: #fff; background: #07C160; font-size: 27px !important; box-shadow: 0 0 13px rgba(7,193,96,.8); }
+    .symbol img.brand-rednote {
+      width: 44px;
+      height: 44px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 1px solid #ff2442;
+      box-shadow: 0 0 12px rgba(255,36,66,.8);
+    }
+
     .thanks {
       margin: 0 auto 18px;
       max-width: 440px;
@@ -147,7 +227,11 @@
     @media (max-width: 380px) {
       body { padding: 8px; }
       .page { padding: 20px 13px 16px; border-radius: 24px; }
-      .link-card { min-height: 88px; padding: 14px 12px; }
+      .link-card { min-height: 82px; padding: 12px 11px 12px 14px; column-gap: 10px; grid-template-columns: minmax(0, 1fr) 2px 42px; }
+      .link-card::after { height: 42px; }
+      .symbol { width: 48px; height: 48px; flex-basis: 48px; }
+      .symbol i { width: 36px; height: 36px; font-size: 25px; }
+      .symbol img, .symbol img.brand-rednote { width: 38px; height: 38px; }
       .link-copy span { font-size: 14px; }
     }
     @media (prefers-reduced-motion: reduce) {
@@ -174,42 +258,37 @@
       <a class="link-card" href="https://g.page/r/CcENeFwv0tQ5EBM/review" target="_blank" rel="noopener">
         <span class="chevron" aria-hidden="true">›</span>
         <span class="link-copy"><strong>LEAVE A GOOGLE REVIEW</strong><span>Share your experience</span></span>
-        <span class="symbol" aria-hidden="true">☆</span>
+        <span class="symbol" aria-hidden="true"><i class="fa-brands fa-google brand-google"></i></span>
       </a>
       <a class="link-card" href="https://wa.me/201091357509" target="_blank" rel="noopener">
         <span class="chevron" aria-hidden="true">›</span>
         <span class="link-copy"><strong>WHATSAPP</strong><span>Chat with us directly</span></span>
-        <span class="symbol" aria-hidden="true">◉</span>
+        <span class="symbol" aria-hidden="true"><i class="fa-brands fa-whatsapp brand-whatsapp"></i></span>
       </a>
       <a class="link-card" href="tel:+201013919646">
         <span class="chevron" aria-hidden="true">›</span>
         <span class="link-copy"><strong>CALL US DIRECTLY</strong><span>Speak with Amir</span></span>
-        <span class="symbol" aria-hidden="true">☎</span>
+        <span class="symbol" aria-hidden="true"><i class="fa-solid fa-phone brand-phone"></i></span>
       </a>
       <a class="link-card" href="https://www.facebook.com/share/1MFVQwPcfc/" target="_blank" rel="noopener">
         <span class="chevron" aria-hidden="true">›</span>
         <span class="link-copy"><strong>FACEBOOK</strong><span>Follow our adventures</span></span>
-        <span class="symbol" aria-hidden="true">f</span>
+        <span class="symbol" aria-hidden="true"><i class="fa-brands fa-facebook-f brand-facebook"></i></span>
       </a>
       <a class="link-card" href="https://www.tiktok.com/@amir.shadad?_r=1&_t=ZS-9BcUlc2cfET" target="_blank" rel="noopener">
         <span class="chevron" aria-hidden="true">›</span>
         <span class="link-copy"><strong>TIKTOK</strong><span>Watch our videos</span></span>
-        <span class="symbol" aria-hidden="true">♪</span>
-      </a>
-      <a class="link-card" href="#" target="_blank" rel="noopener">
-        <span class="chevron" aria-hidden="true">›</span>
-        <span class="link-copy"><strong>FIND US ON GOOGLE MAPS</strong><span>Find our location</span></span>
-        <span class="symbol" aria-hidden="true">⌖</span>
+        <span class="symbol maps-symbol" aria-hidden="true"><img src="data:image/webp;base64,UklGRmgFAABXRUJQVlA4WAoAAAAgAAAAPQAAPAAASUNDUMgBAAAAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADZWUDggegMAAPAQAJ0BKj4APQA+bS6SRyQiIaEqHMrogA2JagCdMoR9V8j5ide/yG0my15xQ1O3X8zpywzROD+lxZ83hplbX6c9iiC1rS5On7yPXGhICgF1YSJVxjzKkBiNmnWA1u35hEvmo/ZSMsAwtCtjQXbyK9uClI23Cax2S1SomHksy58OQjmeygYveNfn+9zAsfuIAAD+/kjbKvVDK56F53kYk+B9XVWNXAhsAPMCh/DbZ/02qbLn1g3W1/4IGrSn6Wow+6D+yCT1CAwFzX87ARh8exozNPIpkYVKNa4ikNQ47a+E3ZrPtVwVDuSCrlLIJ870feRmbvvTCv4wG/G66ldCvGtkfANbyuqbymofYoW79ap5oq8cfrRXot7iD+Q0VQzlDrg5dZahJmFUjHbghGzQF1rypWJcwNOd6EXo+7qKaMs5bVX5/Pc+2ats4Q+A7o5bVi/9BQImViHnVJhnis/dGs5ApnYyCCUmzMk+Ak6vH8ULeMxPTGN1tFVJ5SbYvCbdo85eynfgoCK4tEAuYutdWfj/Z75xYG6GnUz0EZM7TZ80dKNn+0OAkHEm+u0ehjdabwFCdtqPyZUu7k6yzcQ67thRtuXSWsWWV+rLpCQ8qeXcHgq5FhxUGBk1Z1VL0vtpnT3+xV2u4iCi8RamAc1jGE0fXE2P+taR6X7WSGxSuIkKa7RSM8WiZu6xDiMysLrAlU/7xkxfogVRu20WdBihWYH5aYajzOSZ/y11W9Wmoz2fvswnYIkg+1nn8uPO0kKnX8ZU70C971qwwqVhv6eJbcef6oU733SD9UE9XvqkEXQelB35Spog3MYVXWHWA0auBPrFsJGWQoRetypiOyZf0fo/Mop5EaXyOXfafQxJ+DF0+BF5sEj+5MmHJcwmqf8M5YdSTKTAHRzjcDEZE6GH7vKBTiEmR99Ft/p8+YehzejejSGdbLm7GwtUNjIIjFrUmhUF+csubm8bJ2qSqOOCyxiN6PV/CPeWwJ3vSf+kZ6WJrGh7joL0M2n7Z3+n94It+2zg2UK8Ea2nm/1wKHEVPeG7pzmaBVASvVAs0t33xMjK72xiANj/Io6E3JAMDBX9T9mis+UAPBKbXCHA9/iIY39wWrakeEY9VyPW+w2Omv1ABLsQ39LHMoeycwfU/nZI67XBJVCwIsD1qiUsZba2AJxzoiezNl5hwAAA" alt="Google Maps"></span>
       </a>
       <a class="link-card" href="https://u.wechat.com/kA5p-f3mPAbfnr4cQUC5DYk?s=0" target="_blank" rel="noopener">
         <span class="chevron" aria-hidden="true">›</span>
         <span class="link-copy"><strong>CONTACT US – WECHAT</strong><span>Connect with Amir</span></span>
-        <span class="symbol" aria-hidden="true">☏</span>
+        <span class="symbol" aria-hidden="true"><i class="fa-brands fa-weixin brand-wechat"></i></span>
       </a>
       <a class="link-card" href="https://www.xiaohongshu.com/discovery/user/5f7b1d8e0000000000000000" target="_blank" rel="noopener">
         <span class="chevron" aria-hidden="true">›</span>
         <span class="link-copy"><strong>REDNOTE 小红书</strong><span>Discover the Red Sea</span></span>
-        <span class="symbol" aria-hidden="true">♧</span>
+        <span class="symbol" aria-hidden="true"><img class="brand-rednote" src="data:image/webp;base64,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" alt="RedNote logo"></span>
       </a>
     </nav>
 
