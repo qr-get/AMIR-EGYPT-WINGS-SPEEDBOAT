@@ -302,27 +302,14 @@
     </footer>
   </main>
 <script>
-  // Try to launch the WeChat app first; fall back to Amir's verified profile link.
+  // Use Amir's WeChat profile deep link directly. WeChat controls whether
+  // the profile opens in-app; a generic weixin:// URL only opens the app home.
   (() => {
     const wechatLink = document.getElementById('wechat-link');
     if (!wechatLink) return;
-    const profileUrl = wechatLink.href;
-    let fallbackTimer;
-
-    document.addEventListener('visibilitychange', () => {
-      if (document.hidden && fallbackTimer) {
-        clearTimeout(fallbackTimer);
-        fallbackTimer = null;
-      }
-    });
-
-    wechatLink.addEventListener('click', (event) => {
-      event.preventDefault();
-      window.location.href = 'weixin://';
-      fallbackTimer = window.setTimeout(() => {
-        if (!document.hidden) window.location.href = profileUrl;
-      }, 1000);
-    });
+    wechatLink.href = 'https://u.wechat.com/kP63pDzFVbhv3foA_Ql4tuA?s=0';
+    wechatLink.target = '_blank';
+    wechatLink.rel = 'noopener';
   })();
 </script>
 </body>
