@@ -322,32 +322,16 @@
       const help = document.getElementById("wechat-help");
       if (!wechatLink || !fallback) return;
 
+      // A username alone cannot reliably open a WeChat chat through a
+      // public browser deep link. Avoid unsupported weixin:// URLs that
+      // can lead to an unavailable-page error.
       wechatLink.addEventListener("click", (event) => {
         event.preventDefault();
-        const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
-
-        if (!isMobile) {
-          fallback.scrollIntoView({ behavior: "smooth", block: "center" });
-          if (help) help.textContent =
-            "Open this page on your phone, or scan the QR code with WeChat to add Amir.";
-          return;
+        fallback.scrollIntoView({ behavior: "smooth", block: "center" });
+        if (help) {
+          help.textContent =
+            "Scan this QR code using WeChat to add or contact Amir. WeChat ID: amir_speedboat";
         }
-
-        if (help) help.textContent = "Trying to open WeChat…";
-
-        // Try the WeChat app without navigating the browser to an unsupported URL.
-        const appAttempt = document.createElement("iframe");
-        appAttempt.setAttribute("aria-hidden", "true");
-        appAttempt.style.display = "none";
-        appAttempt.src = "weixin://dl/chat?username=amir_speedboat";
-        document.body.appendChild(appAttempt);
-
-        window.setTimeout(() => {
-          appAttempt.remove();
-          fallback.scrollIntoView({ behavior: "smooth", block: "center" });
-          if (help) help.textContent =
-            "If WeChat did not open, open WeChat and scan this QR code to contact Amir. WeChat ID: amir_speedboat";
-        }, 1600);
       });
     })();
   </script>
